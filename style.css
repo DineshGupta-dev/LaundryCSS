@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Great+Vibes&display=swap');
+
+:root{
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #06a6ff;
+  --accent-dark: #007acc;
+}
+
+*, *::before, *::after{box-sizing: border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:#243447;
+}
+
+header.headdd{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:20px 64px;
+  border-bottom:1px solid #eef6fb;
+}
+
+.logo{
+  font-family: 'Great Vibes', 'Poppins', cursive;
+  font-weight:400;
+  font-size:34px;
+  color:#fff;
+  letter-spacing:0.4px;
+  padding:6px 16px;
+  background: linear-gradient(90deg, #06a6ff 0%, #17a5ff 100%);
+  border-radius:12px;
+  box-shadow: 0 8px 22px rgba(6,165,255,0.13);
+  display:inline-block;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.logo:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 12px 34px rgba(6,165,255,0.20);
+}
+
+.navbar{
+  display:flex;
+  gap:32px;
+  align-items:center;
+  justify-content:center;
+  flex:1; /* push profile to right */
+  color:var(--muted);
+  font-weight:600;
+}
+
+.navbar div{
+  cursor:pointer;
+  padding:8px 6px;
+  border-radius:6px;
+}
+.navbar div:hover{
+  color:var(--accent-dark);
+  background: rgba(6,166,255,0.2);
+}
+.profile{
+  margin-left: auto; /* keep profile on the far right */
+}
+.profile button{
+  background: #e9f7ff;
+  color: var(--accent-dark);
+  border: none;
+  padding:10px 16px;
+  border-radius:18px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+main.main{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:2.5rem;
+  align-items:center;
+  padding:64px 72px;
+  min-height: calc(100vh - 92px);
+}
+
+.content{
+  max-width:560px;
+}
+
+.content h1{
+  margin:0 0 18px 0;
+  font-size:48px;
+  line-height:1.02;
+  font-weight:800;
+  /* subtle gradient that tends to make lower lines bluer for the "Laundry Services" emphasis */
+  background: linear-gradient(180deg, #243447 0%, #06a6ff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.content p{
+  margin:0 0 28px 0;
+  color:#9aa1aa;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.content button{
+  background: linear-gradient(90deg,#17a5ff,#07b0ff);
+  color:#fff;
+  border:none;
+  padding:14px 22px;
+  border-radius:28px;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(6,165,255,0.15);
+  cursor:pointer;
+}
+.content button:hover{
+    background: var(--accent-dark);
+    font-size: 1.09rem;
+}
+.profile button:hover{
+    background: var(--accent-dark);
+    color: #fff;
+    font-size: 1.09rem;
+}
+
+/* match the class used in HTML: .laundpic */
+.laundpic{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.laundpic img{
+  width:520px;
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+/* Responsive */
+@media (max-width:1000px){
+  .content h1{font-size:40px}
+  main.main{grid-template-columns:1fr; padding:40px 28px}
+  .laundpic{justify-content:center; margin-top:20px}
+  .content{order:0; text-align:center}
+}
+
+@media (max-width:750px){
+  .content h1{font-size:32px}
+  .content p{font-size:16px}
+  header.headdd{padding:16px 32px}
+  main.main{padding:32px 16px}
+  .navbar{display:none}
+}
+
+@media (max-width:480px){
+  .content h1{font-size:28px}
+  .content p{font-size:16px}
+  header.headdd{padding:16px}
+  .profile button{padding:8px 12px}
+}
